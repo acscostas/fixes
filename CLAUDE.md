@@ -19,6 +19,7 @@ Designers e equipe de produto descrevem peças via prompt e configuram parâmetr
 - Layout editorial claro: fundo off-white `#F8F7F5`, tipografia carvão, acento violet apenas em CTAs
 - **Tab Studio**: CommandBar flutuante (prompt + chips de modo + botão Gerar), ModeDrawer slide-in lateral com 6 formulários de modo, galeria de imagens geradas
 - **Tab Analisar**: upload de imagem → extração de cor, palavras-chave, atributos, descrição editável
+- **Tab Conexões**: mini CRM de contatos de moda (localStorage) + gerador de mensagens de WhatsApp por tópico via Claude (`/api/mensagens`, requer `ANTHROPIC_API_KEY`; sem chave usa modelos fixos). Envio semi-automático: abre `wa.me` com o texto, o usuário revisa e envia; mostra hora local do contato e régua de frequência
 - **Tab Histórico**: placeholder — ainda não implementado
 - Geração **simulada** (sem API real): ao clicar Gerar, o progresso anima e retornam fotos do Unsplash como mock
 - `<img>` com `onError` → fallback para gradientes editoriais quando CDN está inacessível

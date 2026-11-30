@@ -22,3 +22,4 @@ export { ClipboardPaste as IconPaste } from "lucide-react";
 export { RotateCcw as IconLast } from "lucide-react";
 export { Cpu as IconModel } from "lucide-react";
 export { RectangleVertical as IconRatio } from "lucide-react";
+export { MessagesSquare as IconConexoes } from "lucide-react";

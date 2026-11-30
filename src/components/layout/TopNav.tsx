@@ -1,8 +1,8 @@
 "use client";
 import { cn } from "@/lib/utils";
-import { IconAnalisar, IconHistory, IconGenerate } from "@/lib/icons";
+import { IconAnalisar, IconHistory, IconGenerate, IconConexoes } from "@/lib/icons";
 
-type Tab = "studio" | "analisar" | "hist";
+export type Tab = "studio" | "analisar" | "conexoes" | "hist";
 
 interface TopNavProps {
   activeTab: Tab;
@@ -12,6 +12,7 @@ interface TopNavProps {
 const TABS: { id: Tab; label: string; icon: React.ReactNode }[] = [
   { id: "studio",   label: "Studio",    icon: <IconGenerate className="h-3.5 w-3.5" /> },
   { id: "analisar", label: "Analisar",  icon: <IconAnalisar className="h-3.5 w-3.5" /> },
+  { id: "conexoes", label: "Conexões",  icon: <IconConexoes className="h-3.5 w-3.5" /> },
   { id: "hist",     label: "Histórico", icon: <IconHistory className="h-3.5 w-3.5" /> },
 ];
 

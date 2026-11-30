@@ -1,7 +1,8 @@
 "use client";
 import { useState } from "react";
 import { useStudioStore } from "@/store/studioStore";
-import { TopNav } from "@/components/layout/TopNav";
+import { TopNav, type Tab } from "@/components/layout/TopNav";
+import { ConexoesScreen } from "@/components/conexoes/ConexoesScreen";
 import { CommandBar } from "@/components/layout/CommandBar";
 import { ModeDrawer } from "@/components/layout/ModeDrawer";
 import { StudioScreen } from "@/components/studio/StudioScreen";
@@ -9,7 +10,6 @@ import { AnalysisScreen } from "@/components/analisar/AnalysisScreen";
 import { Sparkles } from "lucide-react";
 import type { Mode } from "@/types";
 
-type Tab = "studio" | "analisar" | "hist";
 
 export default function StudioPage() {
   const [activeTab, setActiveTab] = useState<Tab>("studio");
@@ -57,6 +57,8 @@ export default function StudioPage() {
         {activeTab === "analisar" && (
           <AnalysisScreen onUseInStudio={handleUseInStudio} />
         )}
+
+        {activeTab === "conexoes" && <ConexoesScreen />}
 
         {activeTab === "hist" && (
           <div className="flex-1 flex flex-col items-center justify-center gap-4 h-full text-muted-foreground">
