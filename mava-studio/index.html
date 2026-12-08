@@ -205,6 +205,28 @@ img { display: block; max-width: 100%; }
   .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 36px; }
 }
 
+/* ---------- Portfólio ---------- */
+.portfolio { background: var(--paper); }
+.portfolio .wrap { padding-block: clamp(56px, 9vw, 120px) clamp(32px, 5vw, 64px); }
+.portfolio .wrap::after { content: ""; display: block; margin-top: clamp(32px, 5vw, 64px); border-bottom: 1.5px solid var(--ink); }
+.proj-list { margin-top: clamp(40px, 6vw, 80px); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(36px, 6vw, 96px); }
+.proj { display: flex; flex-direction: column; gap: 18px; }
+.proj-cover {
+  position: relative; aspect-ratio: 4 / 3; max-width: 100%;
+  background: var(--taupe); border-radius: 6px; overflow: hidden;
+  display: flex; align-items: flex-end; padding: 20px 24px;
+  box-shadow: 0 18px 30px -22px rgba(20,18,16,.55);
+}
+.proj-cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; -webkit-user-drag: none; user-select: none; }
+.proj-n { position: relative; font-weight: 800; font-size: clamp(72px, 9vw, 140px); line-height: .8; letter-spacing: -.05em; color: var(--paper); }
+.proj-note { position: absolute; right: 20px; top: 16px; color: var(--berry); font-size: 26px; transform: rotate(4deg); }
+.proj .meta { display: flex; justify-content: space-between; border-top: 1.5px solid var(--ink); padding-top: 12px; }
+.proj h3 { margin: 0; font-weight: 700; font-size: clamp(26px, 2.6vw, 36px); line-height: 1.05; letter-spacing: -.02em; }
+.proj p { margin: 0; font-family: var(--f-serif); font-size: 19px; line-height: 1.4; color: var(--ink-soft); }
+.proj .btn { align-self: flex-start; }
+.rights { margin: clamp(40px, 6vw, 72px) 0 0; max-width: 70ch; font-size: 12px; letter-spacing: .04em; color: var(--ink-soft); }
+@media (max-width: 860px) { .proj-list { grid-template-columns: 1fr; } }
+
 /* ---------- Serviços ---------- */
 .services { background: var(--paper); }
 .services .wrap { padding-block: clamp(56px, 9vw, 120px); }
@@ -295,6 +317,7 @@ footer small { font-size: 12px; letter-spacing: .14em; text-transform: uppercase
     <a class="logo" href="#topo" aria-label="Mava Studio — início"><img src="assets/logo-light.png" alt="Mava Studio"></a>
     <nav aria-label="Principal">
       <a href="#sobre">Sobre</a>
+      <a href="#portfolio">Portfólio</a>
       <a href="#servicos">Serviços</a>
       <a href="#reports">Reports</a>
       <a href="#faq">FAQ</a>
@@ -381,12 +404,48 @@ footer small { font-size: 12px; letter-spacing: .14em; text-transform: uppercase
 
   <svg class="wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true" style="background: var(--taupe);"><path d="M0 52 C 300 0, 560 80, 860 40 C 1120 6, 1300 64, 1440 30 L1440 90 L0 90 Z" fill="#F2EEE8"/></svg>
 
-  <!-- (004) Serviços -->
+  <!-- (004) Portfólio -->
+  <section class="portfolio" id="portfolio" aria-labelledby="pf-t">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="label idx">(004) Portfólio</div>
+          <h2 id="pf-t">Projetos recentes.</h2>
+        </div>
+        <p>Uma amostra de cada projeto. O case completo é enviado sob pedido.</p>
+      </div>
+      <div class="proj-list">
+        <article class="proj">
+          <div class="proj-cover" aria-hidden="true" style="transform: rotate(-1.5deg);">
+            <span class="proj-n">01</span>
+            <span class="proj-note hand">imagem do projeto</span>
+          </div>
+          <div class="meta label idx"><span>(01) · 2026</span><span>Pesquisa · IA</span></div>
+          <h3>Nome do projeto 01</h3>
+          <p>Descrição curta do projeto, em uma a três frases: o desafio, o que foi feito e o resultado.</p>
+          <a class="btn btn-ink" href="https://wa.me/5548999104584?text=Ol%C3%A1%2C%20Maria%20Val%C3%A9ria%21%20Gostaria%20de%20ver%20o%20case%20completo%20do%20projeto%2001" target="_blank" rel="noopener">Pedir case completo</a>
+        </article>
+        <article class="proj">
+          <div class="proj-cover" aria-hidden="true" style="transform: rotate(1.2deg);">
+            <span class="proj-n">02</span>
+            <span class="proj-note hand">imagem do projeto</span>
+          </div>
+          <div class="meta label idx"><span>(02) · 2026</span><span>Pesquisa · IA</span></div>
+          <h3>Nome do projeto 02</h3>
+          <p>Descrição curta do projeto, em uma a três frases: o desafio, o que foi feito e o resultado.</p>
+          <a class="btn btn-ink" href="https://wa.me/5548999104584?text=Ol%C3%A1%2C%20Maria%20Val%C3%A9ria%21%20Gostaria%20de%20ver%20o%20case%20completo%20do%20projeto%2002" target="_blank" rel="noopener">Pedir case completo</a>
+        </article>
+      </div>
+      <p class="rights">© Maria Valéria Abel · Mava Studio. Imagens e conteúdos protegidos por direitos autorais (Lei 9.610/98). Reprodução proibida sem autorização.</p>
+    </div>
+  </section>
+
+  <!-- (005) Serviços -->
   <section class="services" id="servicos" aria-labelledby="svc-t">
     <div class="wrap">
       <div class="sec-head">
         <div>
-          <div class="label idx">(004) Serviços</div>
+          <div class="label idx">(005) Serviços</div>
           <h2 id="svc-t">Do conceito ao produto, com IA.</h2>
         </div>
         <p>Projetos sob medida para marcas e times de estilo que querem inovar no processo.</p>
@@ -420,12 +479,12 @@ footer small { font-size: 12px; letter-spacing: .14em; text-transform: uppercase
 
   <svg class="wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true" style="background: var(--paper);"><path d="M0 30 C 260 80, 520 10, 780 44 C 1060 80, 1260 12, 1440 50 L1440 90 L0 90 Z" fill="#BDB6AE"/></svg>
 
-  <!-- (005) Reports -->
+  <!-- (006) Reports -->
   <section class="reports" id="reports" aria-labelledby="rep-t">
     <div class="wrap">
       <div class="sec-head">
         <div>
-          <div class="label idx">(005) Reports</div>
+          <div class="label idx">(006) Reports</div>
           <h2 id="rep-t">Conhecimento pronto para aplicar.</h2>
         </div>
         <p>Material digital, com acesso imediato após a compra pela Hotmart.</p>
@@ -470,7 +529,7 @@ footer small { font-size: 12px; letter-spacing: .14em; text-transform: uppercase
     <div class="wrap">
       <div class="sec-head" style="align-items: start;">
         <div>
-          <div class="label idx">(006) Perguntas frequentes</div>
+          <div class="label idx">(007) Perguntas frequentes</div>
           <h2 id="faq-t">Antes de começar.</h2>
         </div>
       </div>
@@ -487,10 +546,10 @@ footer small { font-size: 12px; letter-spacing: .14em; text-transform: uppercase
 
   <svg class="wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true" style="background: var(--paper);"><path d="M0 50 C 280 0, 600 80, 900 36 C 1140 4, 1300 60, 1440 40 L1440 90 L0 90 Z" fill="#8A2D51"/></svg>
 
-  <!-- (007) Contato -->
+  <!-- (008) Contato -->
   <section class="contact" id="contato" aria-labelledby="ct-t">
     <div class="wrap">
-      <div class="label idx">(007) Contato</div>
+      <div class="label idx">(008) Contato</div>
       <h2 id="ct-t">Vamos mover sua visão <span class="u">adiante.<svg class="sketch draw" viewBox="0 0 300 30" preserveAspectRatio="none" aria-hidden="true"><path d="M4 18 C 60 6, 130 26, 200 12 C 240 6, 270 14, 296 10" stroke="#F2EEE8" stroke-width="4"/></svg></span></h2>
       <div class="contact-row">
         <ul class="channels">
@@ -510,13 +569,13 @@ footer small { font-size: 12px; letter-spacing: .14em; text-transform: uppercase
   <div class="wrap">
     <img src="assets/logo-light.png" alt="Mava Studio">
     <span class="sig">moving.artistic.visions.ahead.</span>
-    <small>© 2026 Mava Studio</small>
+    <small>© 2026 Mava Studio · Todos os direitos reservados</small>
   </div>
 </footer>
 
 <script>
 (function () {
-  var EN = {"Observatório de tendências": "Trend observatory", "em breve": "coming soon", "Report mensal": "Monthly report", "Em breve": "Coming soon", "Senso — Report de Tendências": "Senso — Trend Report", "A Senso é um observatório de tendências, uma empresa parceira. O report mensal é produzido pela Senso, não pela Mava Studio.": "Senso is a trend observatory and a partner company. The monthly report is produced by Senso, not by Mava Studio.", "O report de tendências é da Senso, um observatório de tendências parceiro, e chega em breve com uma edição por mês.": "The trend report comes from Senso, a partner trend observatory, and is coming soon with one edition per month.", "Sobre": "About", "Serviços": "Services", "Contato": "Contact", "organza translúcida": "sheer organza", "Mava Studio — Moda · Pesquisa · IA": "Mava Studio — Fashion · Research · AI", "Conheça os serviços": "See the services", "Fale comigo": "Talk to me", "Toda coleção começa com uma visão.": "Every collection starts with a vision.", "Tecnologia não substitui o design. Ela amplia o que ele pode ser.": "Technology doesn't replace design. It expands what design can be.", "(003) Quem fala": "(003) About me", "Design, pesquisa e IA aplicada ao produto.": "Design, research and AI applied to product.", "Designer e pesquisadora de moda, trabalho no ponto onde criação e tecnologia se encontram. Ajudo marcas e times de estilo a usar inteligência artificial com critério, do conceito ao produto.": "Fashion designer and researcher, working where creativity and technology meet. I help brands and design teams use artificial intelligence with intention, from concept to product.", "pesquisa + IA": "research + AI", "Anos em desenvolvimento de produto": "Years in product development", "Coleções auxiliadas com inovação": "Collections supported with innovation", "Marcas": "Brands", "Designers treinados em IA": "Designers trained in AI", "Universidade do Minho": "University of Minho", "(004) Serviços": "(004) Services", "Do conceito ao produto, com IA.": "From concept to product, with AI.", "Projetos sob medida para marcas e times de estilo que querem inovar no processo.": "Tailored projects for brands and design teams that want to innovate their process.", "fluxo criativo": "creative flow", "Produto": "Product", "IA no desenvolvimento de produto": "AI in product development", "Implementação de ferramentas e fluxos de IA no processo criativo e técnico da marca.": "Implementing AI tools and workflows across the brand's creative and technical process.", "Quero saber mais": "Learn more", "mão na massa": "hands-on", "Times": "Teams", "Treinamento de IA para times de estilo": "AI training for design teams", "Capacitação prática para designers aplicarem IA no dia a dia.": "Hands-on training so designers can use AI in their daily work.", "DNA da marca": "brand DNA", "Pesquisa": "Research", "Pesquisa de tendências sob medida": "Tailored trend research", "Pesquisa construída a partir do DNA e do público de cada marca.": "Research built around each brand's DNA and audience.", "Conheça a consultoria →": "Visit the consultancy →", "Conhecimento pronto para aplicar.": "Knowledge ready to apply.", "Material digital, com acesso imediato após a compra pela Hotmart.": "Digital material, with instant access after purchase on Hotmart.", "Prompts": "Fashion", "de Moda": "Prompts", "testados ✓": "tested ✓", "IA · Imagem": "AI · Image", "Mensal": "Monthly", "Tendências": "Trends of", "do Mês": "the Month", "novo todo mês": "new every month", "Report de Prompts de Moda": "Fashion Prompts Report", "Prompts testados para gerar imagens, conceitos e peças com IA.": "Tested prompts for generating images, concepts and garments with AI.", "Comprar na Hotmart": "Buy on Hotmart", "Report de Tendências Mensal": "Monthly Trend Report", "As tendências do mês, analisadas e prontas para aplicar no produto.": "This month's trends, analyzed and ready to apply to product.", "(006) Perguntas frequentes": "(006) FAQ", "Antes de começar.": "Before we start.", "Preciso saber usar IA para contratar?": "Do I need to know AI to hire you?", "Não. O trabalho começa do ponto em que o seu time está.": "No. The work starts wherever your team is today.", "Os serviços são para marcas de qualquer porte?": "Are the services for brands of any size?", "Sim, de marcas autorais a grandes grupos.": "Yes, from independent labels to large groups.", "O treinamento é online ou presencial?": "Is the training online or in person?", "Os dois formatos são possíveis, conforme a necessidade do time.": "Both formats are available, depending on what the team needs.", "Quanto tempo dura um projeto?": "How long does a project take?", "Depende do escopo. O prazo é definido na proposta.": "It depends on the scope. The timeline is set in the proposal.", "Como recebo os reports depois da compra?": "How do I get the reports after buying?", "O acesso é enviado pela Hotmart logo após a confirmação do pagamento.": "Hotmart sends you access as soon as the payment is confirmed.", "O report de tendências sai todo mês?": "Is there a new trend report every month?", "Sim, uma nova edição é lançada todo mês.": "Yes, a new edition comes out every month.", "(007) Contato": "(007) Contact", "Vamos mover sua visão": "Let's move your vision", "adiante.": "ahead.", "Chamar no WhatsApp": "Message on WhatsApp", "Mava Studio — início": "Mava Studio — home", "Mava Studio — moving.artistic.visions.ahead.": "Mava Studio — moving.artistic.visions.ahead.", "Principal": "Main", "Abertura": "Opening", "Figura envolta em organza rosa e lilás, com flores brancas sobrepostas": "Figure wrapped in pink and lilac organza, with white flowers overlaid", "O que significa MAVA": "What MAVA stands for", "Retrato de Maria Valéria em preto e branco": "Black and white portrait of Maria Valéria", "Marcas e instituições com que já trabalhei": "Brands and institutions I have worked with", "Silhueta com flor azul e rosa luminosa sobreposta": "Silhouette with a glowing blue and pink flower overlaid", "Silhueta com flor laranja em dupla exposição": "Silhouette with an orange flower in double exposure", "Silhueta com flores azuis desfocadas ao redor": "Silhouette surrounded by blurred blue flowers"};
+  var EN = {"Portfólio": "Portfolio", "(004) Portfólio": "(004) Portfolio", "Projetos recentes.": "Recent projects.", "Uma amostra de cada projeto. O case completo é enviado sob pedido.": "A preview of each project. The full case study is sent on request.", "imagem do projeto": "project image", "Pesquisa · IA": "Research · AI", "Nome do projeto 01": "Project name 01", "Nome do projeto 02": "Project name 02", "Descrição curta do projeto, em uma a três frases: o desafio, o que foi feito e o resultado.": "A short project description in one to three sentences: the challenge, what was done and the result.", "Pedir case completo": "Request the full case study", "© Maria Valéria Abel · Mava Studio. Imagens e conteúdos protegidos por direitos autorais (Lei 9.610/98). Reprodução proibida sem autorização.": "© Maria Valéria Abel · Mava Studio. Images and content protected by copyright (Brazilian Law 9.610/98). Reproduction prohibited without permission.", "© 2026 Mava Studio · Todos os direitos reservados": "© 2026 Mava Studio · All rights reserved", "Observatório de tendências": "Trend observatory", "em breve": "coming soon", "Report mensal": "Monthly report", "Em breve": "Coming soon", "Senso — Report de Tendências": "Senso — Trend Report", "A Senso é um observatório de tendências, uma empresa parceira. O report mensal é produzido pela Senso, não pela Mava Studio.": "Senso is a trend observatory and a partner company. The monthly report is produced by Senso, not by Mava Studio.", "O report de tendências é da Senso, um observatório de tendências parceiro, e chega em breve com uma edição por mês.": "The trend report comes from Senso, a partner trend observatory, and is coming soon with one edition per month.", "Sobre": "About", "Serviços": "Services", "Contato": "Contact", "organza translúcida": "sheer organza", "Mava Studio — Moda · Pesquisa · IA": "Mava Studio — Fashion · Research · AI", "Conheça os serviços": "See the services", "Fale comigo": "Talk to me", "Toda coleção começa com uma visão.": "Every collection starts with a vision.", "Tecnologia não substitui o design. Ela amplia o que ele pode ser.": "Technology doesn't replace design. It expands what design can be.", "(003) Quem fala": "(003) About me", "Design, pesquisa e IA aplicada ao produto.": "Design, research and AI applied to product.", "Designer e pesquisadora de moda, trabalho no ponto onde criação e tecnologia se encontram. Ajudo marcas e times de estilo a usar inteligência artificial com critério, do conceito ao produto.": "Fashion designer and researcher, working where creativity and technology meet. I help brands and design teams use artificial intelligence with intention, from concept to product.", "pesquisa + IA": "research + AI", "Anos em desenvolvimento de produto": "Years in product development", "Coleções auxiliadas com inovação": "Collections supported with innovation", "Marcas": "Brands", "Designers treinados em IA": "Designers trained in AI", "Universidade do Minho": "University of Minho", "(005) Serviços": "(005) Services", "Do conceito ao produto, com IA.": "From concept to product, with AI.", "Projetos sob medida para marcas e times de estilo que querem inovar no processo.": "Tailored projects for brands and design teams that want to innovate their process.", "fluxo criativo": "creative flow", "Produto": "Product", "IA no desenvolvimento de produto": "AI in product development", "Implementação de ferramentas e fluxos de IA no processo criativo e técnico da marca.": "Implementing AI tools and workflows across the brand's creative and technical process.", "Quero saber mais": "Learn more", "mão na massa": "hands-on", "Times": "Teams", "Treinamento de IA para times de estilo": "AI training for design teams", "Capacitação prática para designers aplicarem IA no dia a dia.": "Hands-on training so designers can use AI in their daily work.", "DNA da marca": "brand DNA", "Pesquisa": "Research", "Pesquisa de tendências sob medida": "Tailored trend research", "Pesquisa construída a partir do DNA e do público de cada marca.": "Research built around each brand's DNA and audience.", "Conheça a consultoria →": "Visit the consultancy →", "Conhecimento pronto para aplicar.": "Knowledge ready to apply.", "Material digital, com acesso imediato após a compra pela Hotmart.": "Digital material, with instant access after purchase on Hotmart.", "Prompts": "Fashion", "de Moda": "Prompts", "testados ✓": "tested ✓", "IA · Imagem": "AI · Image", "Mensal": "Monthly", "Tendências": "Trends of", "do Mês": "the Month", "novo todo mês": "new every month", "Report de Prompts de Moda": "Fashion Prompts Report", "Prompts testados para gerar imagens, conceitos e peças com IA.": "Tested prompts for generating images, concepts and garments with AI.", "Comprar na Hotmart": "Buy on Hotmart", "Report de Tendências Mensal": "Monthly Trend Report", "As tendências do mês, analisadas e prontas para aplicar no produto.": "This month's trends, analyzed and ready to apply to product.", "(007) Perguntas frequentes": "(007) FAQ", "Antes de começar.": "Before we start.", "Preciso saber usar IA para contratar?": "Do I need to know AI to hire you?", "Não. O trabalho começa do ponto em que o seu time está.": "No. The work starts wherever your team is today.", "Os serviços são para marcas de qualquer porte?": "Are the services for brands of any size?", "Sim, de marcas autorais a grandes grupos.": "Yes, from independent labels to large groups.", "O treinamento é online ou presencial?": "Is the training online or in person?", "Os dois formatos são possíveis, conforme a necessidade do time.": "Both formats are available, depending on what the team needs.", "Quanto tempo dura um projeto?": "How long does a project take?", "Depende do escopo. O prazo é definido na proposta.": "It depends on the scope. The timeline is set in the proposal.", "Como recebo os reports depois da compra?": "How do I get the reports after buying?", "O acesso é enviado pela Hotmart logo após a confirmação do pagamento.": "Hotmart sends you access as soon as the payment is confirmed.", "O report de tendências sai todo mês?": "Is there a new trend report every month?", "Sim, uma nova edição é lançada todo mês.": "Yes, a new edition comes out every month.", "(008) Contato": "(008) Contact", "Vamos mover sua visão": "Let's move your vision", "adiante.": "ahead.", "Chamar no WhatsApp": "Message on WhatsApp", "Mava Studio — início": "Mava Studio — home", "Mava Studio — moving.artistic.visions.ahead.": "Mava Studio — moving.artistic.visions.ahead.", "Principal": "Main", "Abertura": "Opening", "Figura envolta em organza rosa e lilás, com flores brancas sobrepostas": "Figure wrapped in pink and lilac organza, with white flowers overlaid", "O que significa MAVA": "What MAVA stands for", "Retrato de Maria Valéria em preto e branco": "Black and white portrait of Maria Valéria", "Marcas e instituições com que já trabalhei": "Brands and institutions I have worked with", "Silhueta com flor azul e rosa luminosa sobreposta": "Silhouette with a glowing blue and pink flower overlaid", "Silhueta com flor laranja em dupla exposição": "Silhouette with an orange flower in double exposure", "Silhueta com flores azuis desfocadas ao redor": "Silhouette surrounded by blurred blue flowers"};
   var texts = [], attrs = [];
   var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
   while (walker.nextNode()) {
