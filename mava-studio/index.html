@@ -3,7 +3,7 @@
 <meta name="description" content="Mava Studio — pesquisa de tendências e inteligência artificial aplicadas ao desenvolvimento de produto de moda.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Hanken+Grotesk:wght@400;500;600;800&family=Reenie+Beanie&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Hanken+Grotesk:wght@400;500;600;800&family=Montserrat:ital,wght@1,400&family=Reenie+Beanie&display=swap">
 <style>
 /* Layout: caderno de estilo — foto/tecido sangrando na abertura, blocos em formas orgânicas, rabiscos à mão por cima */
 :root {
@@ -99,7 +99,7 @@ img { display: block; max-width: 100%; }
   padding-top: calc(env(safe-area-inset-top, 0px) + 22px);
 }
 .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-.top .logo img { height: 52px; width: auto; }
+.top .logo img { height: 40px; width: auto; }
 .top nav { align-items: center; display: flex; gap: clamp(14px, 2.4vw, 34px); flex-wrap: wrap; justify-content: flex-end; }
 .top nav a {
   color: var(--paper); text-decoration: none;
@@ -115,7 +115,7 @@ img { display: block; max-width: 100%; }
 @media (max-width: 640px) {
   .top nav a:not(.keep) { display: none; }
   .top nav { align-items: center; }
-  .top .logo img { height: 40px; }
+  .top .logo img { height: 32px; }
 }
 
 /* ---------- Hero ---------- */
@@ -285,8 +285,8 @@ img { display: block; max-width: 100%; }
 
 footer { background: var(--ink); color: var(--paper); }
 footer .wrap { padding-block: 32px calc(32px + env(safe-area-inset-bottom, 0px)); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px; }
-footer img { height: 92px; width: auto; max-width: 100%; }
-footer .sig { font-family: var(--f-serif); font-style: italic; font-size: 19px; }
+footer img { height: 54px; width: auto; }
+footer .sig { font-family: "Montserrat", var(--f-grot); font-style: italic; font-weight: 400; font-size: clamp(15px, 1.4vw, 19px); letter-spacing: .16em; }
 footer small { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; opacity: .7; }
 </style>
 
@@ -508,7 +508,8 @@ footer small { font-size: 12px; letter-spacing: .14em; text-transform: uppercase
 
 <footer>
   <div class="wrap">
-    <img src="assets/logo-full-light.png" alt="Mava Studio — moving.artistic.visions.ahead.">
+    <img src="assets/logo-light.png" alt="Mava Studio">
+    <span class="sig">moving.artistic.visions.ahead.</span>
     <small>© 2026 Mava Studio</small>
   </div>
 </footer>
